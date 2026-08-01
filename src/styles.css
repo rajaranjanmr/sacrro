@@ -397,8 +397,7 @@ select {
   gap: 20px;
 }
 
-.service-card,
-.technology-card {
+.service-card {
   display: flex;
   min-height: 300px;
   flex-direction: column;
@@ -412,8 +411,7 @@ select {
     border-color 180ms ease;
 }
 
-.service-card:hover,
-.technology-card:hover {
+.service-card:hover {
   border-color: rgba(201, 154, 58, 0.5);
   box-shadow: var(--shadow);
   transform: translateY(-5px);
@@ -429,42 +427,23 @@ select {
   color: var(--primary);
 }
 
-.service-card h3,
-.technology-card h3 {
+.service-card h3 {
   margin: 24px 0 10px;
   font-size: 1.25rem;
 }
 
-.service-card p,
-.technology-card p {
+.service-card p {
   margin: 0;
   color: var(--muted);
 }
 
-.service-card a,
-.technology-card a {
+.service-card a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin-top: auto;
   color: var(--primary);
   font-weight: 900;
-}
-
-.technology-section {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(201, 154, 58, 0.14), transparent 24rem),
-    linear-gradient(180deg, #ffffff 0%, #f7f4ed 100%);
-}
-
-.technology-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.technology-card {
-  min-height: 280px;
 }
 
 .split-section {
@@ -786,7 +765,6 @@ cite {
 
   .stats-grid,
   .service-grid,
-  .technology-grid,
   .process-grid,
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -819,7 +797,6 @@ cite {
 
   .stats-grid,
   .service-grid,
-  .technology-grid,
   .process-grid,
   .footer-grid {
     grid-template-columns: 1fr;

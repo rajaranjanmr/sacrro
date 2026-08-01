@@ -3,23 +3,18 @@ import {
   ArrowRight,
   BadgeCheck,
   BarChart3,
-  Bot,
   BriefcaseBusiness,
   CheckCircle2,
   ChevronDown,
   ClipboardCheck,
-  Code2,
   FileCheck2,
   Landmark,
   Menu,
   MessageCircle,
-  Network,
   Phone,
   ShieldCheck,
   Sparkles,
   Star,
-  Workflow,
-  Wrench,
   UsersRound,
 } from 'lucide-react';
 
@@ -43,39 +38,6 @@ const services = [
     icon: BriefcaseBusiness,
     title: 'Advisory Services',
     text: 'Practical business, finance, and compliance advisory for founders and growing teams.',
-  },
-];
-
-const technologyServices = [
-  {
-    icon: Code2,
-    title: 'Website Creation',
-    text: 'Modern business websites, landing pages, service pages, and conversion-focused web experiences.',
-  },
-  {
-    icon: Bot,
-    title: 'AI Integration',
-    text: 'AI chat, workflow intelligence, document automation, and practical AI features inside your tools.',
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: 'Application Development',
-    text: 'Custom web apps, internal tools, dashboards, portals, and scalable product development.',
-  },
-  {
-    icon: Workflow,
-    title: 'Automation',
-    text: 'Automate repeated business operations, notifications, data entry, reports, and approval flows.',
-  },
-  {
-    icon: Wrench,
-    title: 'Existing App Support',
-    text: 'Maintain, improve, debug, redesign, and extend applications that are already live.',
-  },
-  {
-    icon: Network,
-    title: 'Technology Architecture',
-    text: 'Plan the right stack, database, integrations, hosting, security, and growth-ready system design.',
   },
 ];
 
@@ -107,11 +69,6 @@ const faqs = [
     answer:
       'Yes. The page is set up to present sacrro as a single service partner across accounting, GST, registration, legal compliance, and advisory work.',
   },
-  {
-    question: 'Does sacrro provide website and application development?',
-    answer:
-      'Yes. sacrro can support website creation, AI integration, custom application development, automation, existing application support, and technology architecture.',
-  },
 ];
 
 const whatsappLink =
@@ -125,8 +82,7 @@ function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <p>
-            sacrro helps businesses simplify registration, taxation, compliance,
-            and technology.
+            sacrro helps businesses simplify registration, taxation, and compliance.
           </p>
           <a href="tel:+917717764690">
             <Phone size={15} />
@@ -143,7 +99,6 @@ function App() {
           </a>
           <div className="nav-links" aria-label="Primary navigation">
             <a href="#services">Services</a>
-            <a href="#technology">Technology</a>
             <a href="#why-us">About</a>
             <a href="#process">Process</a>
             <a href="#faq">FAQ</a>
@@ -193,6 +148,10 @@ function App() {
                   <CheckCircle2 size={18} />
                   End-to-end support
                 </span>
+                <span>
+                  <CheckCircle2 size={18} />
+                  Dedicated relationship manager
+                </span>
               </div>
             </div>
 
@@ -207,8 +166,7 @@ function App() {
               <h2>Connect directly with sacrro</h2>
               <p className="contact-card-copy">
                 No form required. Call or message the sacrro team for business
-                registration, accounting, tax, legal compliance, web services,
-                automation, AI integration, and advisory support.
+                registration, accounting, tax, legal compliance, and advisory support.
               </p>
               <div className="contact-actions">
                 <a className="contact-action primary-contact" href={whatsappLink}>
@@ -222,8 +180,6 @@ function App() {
               </div>
               <div className="contact-highlights">
                 <span>Business registration</span>
-                <span>Website creation</span>
-                <span>AI integration</span>
                 <span>GST & accounting</span>
                 <span>Legal compliance</span>
               </div>
@@ -238,8 +194,8 @@ function App() {
               <span>Business support</span>
             </div>
             <div>
-              <strong>10+</strong>
-              <span>Business & tech services</span>
+              <strong>4+</strong>
+              <span>Core service areas</span>
             </div>
             <div>
               <strong>1:1</strong>
@@ -280,44 +236,15 @@ function App() {
           </div>
         </section>
 
-        <section className="section technology-section" id="technology">
-          <div className="container">
-            <div className="section-heading">
-              <span>Web & Technology Services</span>
-              <h2>Build, automate, and scale your digital business systems.</h2>
-              <p>
-                Along with compliance and advisory support, sacrro helps teams
-                create websites, integrate AI, develop applications, automate
-                workflows, support existing products, and architect technology.
-              </p>
-            </div>
-            <div className="technology-grid">
-              {technologyServices.map(({ icon: Icon, title, text }) => (
-                <article className="technology-card" key={title}>
-                  <div className="service-icon">
-                    <Icon size={26} />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <a href={whatsappLink}>
-                    Discuss this service
-                    <ArrowRight size={16} />
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="section split-section" id="why-us">
           <div className="container split-grid">
             <div>
               <span className="section-kicker">About sacrro</span>
-              <h2>Professional clarity for every stage of your business and technology.</h2>
+              <h2>Professional clarity for every stage of your business.</h2>
               <p>
                 sacrro is positioned as a reliable services partner for business
-                owners who want compliance, accounting, legal, and technology
-                needs handled with structure and accountability.
+                owners who want their compliance, accounting, and legal needs
+                handled with structure and accountability.
               </p>
               <div className="feature-list">
                 <div>
@@ -326,7 +253,7 @@ function App() {
                 </div>
                 <div>
                   <UsersRound />
-                  <span>Dedicated consultant-style communication</span>
+                  <span>Every customer gets one dedicated relationship manager</span>
                 </div>
                 <div>
                   <ClipboardCheck />
@@ -435,7 +362,7 @@ function App() {
             </a>
             <p>
               Business registration, accounting, taxation, legal compliance, and
-              web technology services under one professional brand.
+              advisory services under one professional brand.
             </p>
           </div>
           <div>
@@ -443,9 +370,6 @@ function App() {
             <a href="#services">Business registration</a>
             <a href="#services">Accounting and tax</a>
             <a href="#services">Legal compliance</a>
-            <a href="#technology">Website creation</a>
-            <a href="#technology">AI integration</a>
-            <a href="#technology">Application development</a>
           </div>
           <div>
             <h3>Contact</h3>
