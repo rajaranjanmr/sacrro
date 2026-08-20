@@ -22,22 +22,22 @@ const services = [
   {
     icon: Landmark,
     title: 'Business Registration',
-    text: 'Company, LLP, partnership, GST, and startup registrations handled with clear guidance.',
+    text: 'Start your business with confidence. We handle company incorporation, GST registration, LLPs, partnerships, and all essential registrations from start to finish.',
   },
   {
     icon: BarChart3,
     title: 'Accounting & Taxation',
-    text: 'Bookkeeping, GST returns, income tax, TDS, payroll, and monthly finance reporting.',
+    text: 'Keep your finances accurate and compliant. From bookkeeping and GST filings to income tax, TDS, payroll, and financial reporting, we manage it all.',
   },
   {
     icon: ShieldCheck,
     title: 'Legal & Compliance',
-    text: 'ROC filings, agreements, notices, annual compliance, and governance support.',
+    text: 'Stay compliant without the stress. We take care of ROC filings, legal documentation, annual compliance, notices, and ongoing regulatory requirements.',
   },
   {
     icon: BriefcaseBusiness,
     title: 'Advisory Services',
-    text: 'Practical business, finance, and compliance advisory for founders and growing teams.',
+    text: 'Make smarter business decisions. Get practical guidance on business strategy, finance, taxation, and compliance from experienced professionals.',
   },
 ];
 
@@ -73,9 +73,28 @@ const faqs = [
 
 const whatsappLink =
   'https://wa.me/917717764690?text=Hi%20sacrro%2C%20I%20want%20to%20know%20more%20about%20your%20business%20services.';
+const complianceCheckPath = '/free-business-compliance-check';
+const googleFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdphoFz1RHDpDYimnyNmh5oxUqOyaH1M9DXsJdtwGvx0Kxp4g/viewform?usp=sf_link';
+const googleFormEmbedUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdphoFz1RHDpDYimnyNmh5oxUqOyaH1M9DXsJdtwGvx0Kxp4g/viewform?embedded=true';
+
+const complianceAreas = [
+  'GST',
+  'Income Tax',
+  'Accounting',
+  'MCA/ROC compliance',
+  'Payroll & statutory compliance',
+  'Business registrations',
+];
 
 function App() {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const isComplianceCheckPage = window.location.pathname === complianceCheckPath;
+
+  if (isComplianceCheckPage) {
+    return <ComplianceCheckPage />;
+  }
 
   return (
     <div className="site-shell">
@@ -205,6 +224,24 @@ function App() {
               <strong>On-time</strong>
               <span>Compliance focus</span>
             </div>
+          </div>
+        </section>
+
+        <section className="offer-strip" aria-label="Free business compliance check offer">
+          <div className="container offer-card">
+            <div>
+              <span className="section-kicker">Limited free offer</span>
+              <h2>Free MSME Business Compliance Check</h2>
+              <p>
+                Find out whether your GST, tax, accounting, ROC, payroll, and
+                registration basics are in order before small gaps become bigger
+                problems.
+              </p>
+            </div>
+            <a className="primary-btn" href={complianceCheckPath}>
+              Claim free check
+              <ArrowRight size={18} />
+            </a>
           </div>
         </section>
 
@@ -370,6 +407,146 @@ function App() {
             <a href="#services">Business registration</a>
             <a href="#services">Accounting and tax</a>
             <a href="#services">Legal compliance</a>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <a href="tel:+917717764690">+91 77177 64690</a>
+            <p className="registered-office">
+              Registered office: 7th A Cross Rd, Kathreguppe, Banashankari 3rd
+              Stage, Banashankari, Bengaluru, Karnataka 560085
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function ComplianceCheckPage() {
+  const hasGoogleForm = Boolean(googleFormEmbedUrl);
+
+  return (
+    <div className="site-shell compliance-page">
+      <header className="compliance-nav">
+        <div className="container nav-inner">
+          <a className="brand" href="/" aria-label="sacrro home">
+            <span className="brand-mark">S</span>
+            <span>sacrro</span>
+          </a>
+          <a className="nav-cta" href={whatsappLink}>
+            Talk to sacrro
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="compliance-hero">
+          <div className="container compliance-grid">
+            <div className="compliance-copy">
+              <span className="eyebrow">
+                <Sparkles size={17} />
+                Free MSME offer
+              </span>
+              <h1>Is Your Business Fully Compliant?</h1>
+              <p className="compliance-subtitle">
+                Get a <strong>FREE MSME Business Compliance Check</strong> from
+                sacrro.
+              </p>
+              <p>
+                We'll review your basic business structure and identify potential
+                gaps across:
+              </p>
+              <div className="compliance-checklist">
+                {complianceAreas.map((area) => (
+                  <span key={area}>
+                    <CheckCircle2 size={18} />
+                    {area}
+                  </span>
+                ))}
+              </div>
+              <a className="primary-btn compliance-hero-cta" href="#free-check-form">
+                GET MY FREE CHECK
+                <ArrowRight size={18} />
+              </a>
+            </div>
+
+            <aside className="compliance-summary-card">
+              <div className="card-header">
+                <div>
+                  <span className="status-dot" />
+                  free check
+                </div>
+                <BadgeCheck size={22} />
+              </div>
+              <h2>What you get</h2>
+              <ul>
+                <li>Basic compliance gap review</li>
+                <li>Priority areas to fix first</li>
+                <li>Dedicated relationship manager</li>
+                <li>No-obligation next-step guidance</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section className="section compliance-form-section" id="free-check-form">
+          <div className="container compliance-form-grid">
+            <div>
+              <span className="section-kicker">Submit your details</span>
+              <h2>Request your free compliance check.</h2>
+              <p>
+                Add your details in the Google Form and the sacrro team will
+                review your request.
+              </p>
+            </div>
+            <div className="google-form-card">
+              {hasGoogleForm ? (
+                <iframe
+                  title="Free MSME Business Compliance Check form"
+                  src={googleFormEmbedUrl}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="google-form-placeholder">
+                  <FileCheck2 size={42} />
+                  <h3>Google Form link needed</h3>
+                  <p>
+                    Add the Google Form embed URL to the <code>googleFormEmbedUrl</code>
+                    constant in <code>src/App.jsx</code> to show the form here.
+                  </p>
+                </div>
+              )}
+              <a
+                className={`primary-btn google-form-button ${hasGoogleForm ? '' : 'is-disabled'}`}
+                href={hasGoogleForm ? googleFormUrl : '#free-check-form'}
+                rel="noreferrer"
+                target={hasGoogleForm ? '_blank' : undefined}
+              >
+                GET MY FREE CHECK
+                <ArrowRight size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-grid">
+          <div>
+            <a className="brand footer-brand" href="/">
+              <span className="brand-mark">S</span>
+              <span>sacrro</span>
+            </a>
+            <p>
+              Business registration, accounting, taxation, legal compliance, and
+              advisory services under one professional brand.
+            </p>
+          </div>
+          <div>
+            <h3>Free check covers</h3>
+            <a href="#free-check-form">GST</a>
+            <a href="#free-check-form">Income Tax</a>
+            <a href="#free-check-form">MCA/ROC compliance</a>
           </div>
           <div>
             <h3>Contact</h3>
