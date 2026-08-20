@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -43,16 +43,16 @@ const services = [
 
 const process = [
   'Share your requirement',
-  'Get a clear checklist',
-  'Approve expert-prepared filings',
-  'Track completion and support',
+  'Receive a clear checklist',
+  'Review expert-prepared documents',
+  'Track filing status and support',
 ];
 
 const faqs = [
   {
     question: 'Can sacrro support registrations and recurring compliance?',
     answer:
-      'Yes. sacrro can support one-time business registrations as well as recurring accounting, tax, ROC, GST, and legal compliance requirements.',
+      'Yes. sacrro supports one-time business registrations as well as recurring accounting, tax, ROC, GST, and legal compliance requirements.',
   },
   {
     question: 'Do I need to visit the office for documentation?',
@@ -62,26 +62,24 @@ const faqs = [
   {
     question: 'How quickly can a consultant call me back?',
     answer:
-      'After you submit an enquiry, the team can review your requirement and connect you with the right consultant for the service you selected.',
+      'After you submit an enquiry, the team reviews your requirement and connects you with the right consultant for the service you selected.',
   },
   {
     question: 'Can I get accounting, GST, and legal support together?',
     answer:
-      'Yes. The page is set up to present sacrro as a single service partner across accounting, GST, registration, legal compliance, and advisory work.',
+      'Yes. sacrro works as a single service partner for accounting, GST, business registrations, legal compliance, and advisory support.',
   },
 ];
 
 const whatsappLink =
   'https://wa.me/917717764690?text=Hi%20sacrro%2C%20I%20want%20to%20know%20more%20about%20your%20business%20services.';
 const complianceCheckPath = '/free-business-compliance-check';
-const googleFormUrl =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdphoFz1RHDpDYimnyNmh5oxUqOyaH1M9DXsJdtwGvx0Kxp4g/viewform?usp=sf_link';
 const googleFormEmbedUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLSdphoFz1RHDpDYimnyNmh5oxUqOyaH1M9DXsJdtwGvx0Kxp4g/viewform?embedded=true';
 
 const complianceAreas = [
   'GST',
-  'Income Tax',
+  'Income tax',
   'Accounting',
   'MCA/ROC compliance',
   'Payroll & statutory compliance',
@@ -90,10 +88,24 @@ const complianceAreas = [
 
 function App() {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
-  const isComplianceCheckPage = window.location.pathname === complianceCheckPath;
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const isComplianceCheckPage = currentPath === complianceCheckPath;
+
+  useEffect(() => {
+    const syncPath = () => setCurrentPath(window.location.pathname);
+
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
+
+  const navigateTo = (path) => {
+    window.history.pushState(null, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   if (isComplianceCheckPage) {
-    return <ComplianceCheckPage />;
+    return <ComplianceCheckPage onNavigateHome={() => navigateTo('/')} />;
   }
 
   return (
@@ -101,7 +113,8 @@ function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <p>
-            sacrro helps businesses simplify registration, taxation, and compliance.
+            sacrro helps businesses manage registrations, taxation, accounting,
+            and compliance with clarity.
           </p>
           <a href="tel:+917717764690">
             <Phone size={15} />
@@ -137,17 +150,17 @@ function App() {
             <div className="hero-copy">
               <div className="eyebrow">
                 <Sparkles size={17} />
-                Business services made simple
+                Business compliance made simple
               </div>
-              <h1>Your trusted partner for business compliance.</h1>
+              <h1>Business compliance support you can rely on.</h1>
               <p>
-                sacrro brings registration, accounting, taxation, and legal
-                compliance into one professional service experience for founders,
-                SMEs, and growing businesses.
+                sacrro helps founders and growing businesses manage registration,
+                accounting, taxation, and legal compliance through a clear,
+                relationship-led process.
               </p>
               <div className="hero-actions">
                 <a className="primary-btn" href="#consultation">
-                  Start with sacrro
+                  Book a consultation
                   <ArrowRight size={18} />
                 </a>
                 <a className="secondary-btn" href="#services">
@@ -182,13 +195,18 @@ function App() {
                 </div>
                 <BadgeCheck size={22} />
               </div>
-              <h2>Connect directly with sacrro</h2>
+              <h2>Speak with a compliance expert</h2>
               <p className="contact-card-copy">
-                No form required. Call or message the sacrro team for business
-                registration, accounting, tax, legal compliance, and advisory support.
+                Call or message the sacrro team for business registration,
+                accounting, taxation, legal compliance, and advisory support.
               </p>
               <div className="contact-actions">
-                <a className="contact-action primary-contact" href={whatsappLink}>
+                <a
+                  className="contact-action primary-contact"
+                  href={whatsappLink}
+                  rel="noreferrer"
+                  target="_blank"
+                >
                   <MessageCircle size={19} />
                   WhatsApp us
                 </a>
@@ -230,16 +248,22 @@ function App() {
         <section className="offer-strip" aria-label="Free business compliance check offer">
           <div className="container offer-card">
             <div>
-              <span className="section-kicker">Limited free offer</span>
-              <h2>Free MSME Business Compliance Check</h2>
+              <span className="section-kicker">Free compliance offer</span>
+              <h2>Free MSME business compliance check</h2>
               <p>
-                Find out whether your GST, tax, accounting, ROC, payroll, and
-                registration basics are in order before small gaps become bigger
-                problems.
+                Check whether your GST, tax, accounting, ROC, payroll, and
+                registration basics are in place before small gaps become costly.
               </p>
             </div>
-            <a className="primary-btn" href={complianceCheckPath}>
-              Claim free check
+            <a
+              className="primary-btn"
+              href={complianceCheckPath}
+              onClick={(event) => {
+                event.preventDefault();
+                navigateTo(complianceCheckPath);
+              }}
+            >
+              Get free check
               <ArrowRight size={18} />
             </a>
           </div>
@@ -248,11 +272,12 @@ function App() {
         <section className="section" id="services">
           <div className="container">
             <div className="section-heading">
-              <span>What sacrro Does</span>
-              <h2>One place for registrations, tax, legal, and advisory work.</h2>
+              <span>What sacrro does</span>
+              <h2>Professional services for business setup and compliance.</h2>
               <p>
-                Built for businesses that need dependable professional support
-                without confusing paperwork or scattered vendors.
+                Get practical support for registrations, accounting, taxation,
+                legal compliance, and business advisory without unnecessary
+                complexity.
               </p>
             </div>
             <div className="service-grid">
@@ -277,16 +302,16 @@ function App() {
           <div className="container split-grid">
             <div>
               <span className="section-kicker">About sacrro</span>
-              <h2>Professional clarity for every stage of your business.</h2>
+              <h2>Clear guidance for every stage of your business.</h2>
               <p>
                 sacrro is positioned as a reliable services partner for business
-                owners who want their compliance, accounting, and legal needs
-                handled with structure and accountability.
+                owners who want compliance, accounting, and legal requirements
+                handled with structure, accountability, and timely communication.
               </p>
               <div className="feature-list">
                 <div>
                   <FileCheck2 />
-                  <span>Requirement review before documentation starts</span>
+                  <span>Requirement review before documentation begins</span>
                 </div>
                 <div>
                   <UsersRound />
@@ -294,7 +319,7 @@ function App() {
                 </div>
                 <div>
                   <ClipboardCheck />
-                  <span>Organized workflows for filings and follow-ups</span>
+                  <span>Organized workflows for filings, updates, and follow-ups</span>
                 </div>
               </div>
             </div>
@@ -303,10 +328,10 @@ function App() {
                 <Star size={34} />
                 <span>sacrro advantage</span>
               </div>
-              <h3>A cleaner way to manage business obligations.</h3>
+              <h3>A simpler way to manage business obligations.</h3>
               <p>
-                Replace scattered follow-ups with a single professional team that
-                understands your business context and keeps next steps clear.
+                Work with a professional team that understands your business
+                context, keeps next steps clear, and helps you stay on schedule.
               </p>
             </div>
           </div>
@@ -316,7 +341,7 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <span>How It Works</span>
-              <h2>A simple service flow from enquiry to completion.</h2>
+              <h2>A structured process from enquiry to completion.</h2>
             </div>
             <div className="process-grid">
               {process.map((item, index) => (
@@ -333,12 +358,11 @@ function App() {
           <div className="container testimonial-grid">
             <div>
               <span className="section-kicker">sacrro experience</span>
-              <h2>Designed for business owners who value precision.</h2>
+              <h2>Built for business owners who value clarity and consistency.</h2>
             </div>
             <blockquote>
-              “A professional service experience should feel clear, timely, and
-              accountable. That is the direction this sacrro landing page now
-              communicates.”
+              “A professional service experience should be clear, timely, and
+              accountable from the first conversation to the final filing.”
               <cite>sacrro service promise</cite>
             </blockquote>
           </div>
@@ -422,18 +446,26 @@ function App() {
   );
 }
 
-function ComplianceCheckPage() {
+function ComplianceCheckPage({ onNavigateHome }) {
   const hasGoogleForm = Boolean(googleFormEmbedUrl);
 
   return (
     <div className="site-shell compliance-page">
       <header className="compliance-nav">
         <div className="container nav-inner">
-          <a className="brand" href="/" aria-label="sacrro home">
+          <a
+            className="brand"
+            href="/"
+            aria-label="sacrro home"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateHome();
+            }}
+          >
             <span className="brand-mark">S</span>
             <span>sacrro</span>
           </a>
-          <a className="nav-cta" href={whatsappLink}>
+          <a className="nav-cta" href={whatsappLink} rel="noreferrer" target="_blank">
             Talk to sacrro
           </a>
         </div>
@@ -445,16 +477,16 @@ function ComplianceCheckPage() {
             <div className="compliance-copy">
               <span className="eyebrow">
                 <Sparkles size={17} />
-                Free MSME offer
+                Free MSME compliance check
               </span>
-              <h1>Is Your Business Fully Compliant?</h1>
+              <h1>Is your business fully compliant?</h1>
               <p className="compliance-subtitle">
-                Get a <strong>FREE MSME Business Compliance Check</strong> from
+                Get a <strong>free MSME business compliance check</strong> from
                 sacrro.
               </p>
               <p>
-                We'll review your basic business structure and identify potential
-                gaps across:
+                We will review your basic business structure and identify
+                potential compliance gaps across:
               </p>
               <div className="compliance-checklist">
                 {complianceAreas.map((area) => (
@@ -465,7 +497,7 @@ function ComplianceCheckPage() {
                 ))}
               </div>
               <a className="primary-btn compliance-hero-cta" href="#free-check-form">
-                GET MY FREE CHECK
+                Get my free check
                 <ArrowRight size={18} />
               </a>
             </div>
@@ -474,16 +506,16 @@ function ComplianceCheckPage() {
               <div className="card-header">
                 <div>
                   <span className="status-dot" />
-                  free check
+                  free review
                 </div>
                 <BadgeCheck size={22} />
               </div>
-              <h2>What you get</h2>
+              <h2>What you will receive</h2>
               <ul>
                 <li>Basic compliance gap review</li>
-                <li>Priority areas to fix first</li>
+                <li>Priority areas that need attention</li>
                 <li>Dedicated relationship manager</li>
-                <li>No-obligation next-step guidance</li>
+                <li>No-obligation guidance on next steps</li>
               </ul>
             </aside>
           </div>
@@ -493,10 +525,10 @@ function ComplianceCheckPage() {
           <div className="container compliance-form-grid">
             <div>
               <span className="section-kicker">Submit your details</span>
-              <h2>Request your free compliance check.</h2>
+              <h2>Request your free compliance check</h2>
               <p>
-                Add your details in the Google Form and the sacrro team will
-                review your request.
+                Complete the form below and the sacrro team will review your
+                request and get back to you.
               </p>
             </div>
             <div className="google-form-card">
@@ -516,15 +548,17 @@ function ComplianceCheckPage() {
                   </p>
                 </div>
               )}
-              <a
-                className={`primary-btn google-form-button ${hasGoogleForm ? '' : 'is-disabled'}`}
-                href={hasGoogleForm ? googleFormUrl : '#free-check-form'}
-                rel="noreferrer"
-                target={hasGoogleForm ? '_blank' : undefined}
-              >
-                GET MY FREE CHECK
-                <ArrowRight size={18} />
-              </a>
+              {hasGoogleForm ? (
+                <p className="form-helper-text">
+                  Please complete the embedded form above. You will stay on this
+                  page while submitting your details.
+                </p>
+              ) : (
+                <a className="primary-btn google-form-button is-disabled" href="#free-check-form">
+                  Get my free check
+                  <ArrowRight size={18} />
+                </a>
+              )}
             </div>
           </div>
         </section>
